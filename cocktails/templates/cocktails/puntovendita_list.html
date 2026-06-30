@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Lista dei Punti vendita</h1>
+
+{% if object_list %}
+<ul>
+    {% for obj in object_list %}
+        <li>{{ obj }}</li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>Non ci sono punti vendita!</p>
+{% endif %}
+
+
+</body>
+</html>
