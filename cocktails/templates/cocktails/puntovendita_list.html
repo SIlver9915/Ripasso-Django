@@ -9,8 +9,10 @@
 
 {% if object_list %}
 <ul>
-    {% for obj in object_list %}
-        <li>{{ obj }}</li>
+    {% for object in object_list %}
+        <li>{{ object }} - <a
+            href="{% url 'puntovendita_detail' object.pk %}"
+        >Dettaglio</a></li>
     {% endfor %}
 </ul>
 {% else %}
