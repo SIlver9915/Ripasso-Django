@@ -4,7 +4,7 @@ crispy-bootstrap5==2026.3
 distlib==0.4.3
 Django==6.0.7
 django-crispy-forms==2.6
-filelock==3.29.4
+filelock==3.32.0
 identify==2.6.19
 nodeenv==1.10.0
 pillow==12.3.0
