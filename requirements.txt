@@ -9,7 +9,7 @@ identify==2.6.19
 nodeenv==1.10.0
 pillow==12.2.0
 platformdirs==4.10.0
-pre_commit==4.6.0
+pre_commit==4.6.1
 python-discovery==1.4.2
 PyYAML==6.0.3
 sqlparse==0.5.5
