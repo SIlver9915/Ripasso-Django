@@ -1,7 +1,9 @@
 asgiref==3.11.1
 cfgv==3.5.0
+crispy-bootstrap5==2026.3
 distlib==0.4.3
 Django==6.0.6
+django-crispy-forms==2.6
 filelock==3.29.4
 identify==2.6.19
 nodeenv==1.10.0
