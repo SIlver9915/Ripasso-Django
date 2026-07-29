@@ -3,9 +3,14 @@
 {% block title %}Nuovo punto vendita{% endblock %}
 
 {% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="h2">Nuovo punto vendita</h1>
+        <p class="text-muted mb-0">Aggiungi un nuovo punto vendita al sistema.</p>
+    </div>
+</div>
 
-    <h1>Nuovo punto vendita</h1>
-
+<div class="card card-hero p-4">
     {% include "components/form_crispy.html" %}
-
+</div>
 {% endblock %}

@@ -3,9 +3,14 @@
 {% block title %}Modifica {{ object }}{% endblock %}
 
 {% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="h2">Modifica punto vendita</h1>
+        <p class="text-muted mb-0">Aggiorna i dati del punto vendita esistente.</p>
+    </div>
+</div>
 
-    <h1>Modifica punto vendita: {{ object }}</h1>
-
+<div class="card card-hero p-4">
     {% include "components/form_crispy.html" %}
-
+</div>
 {% endblock %}

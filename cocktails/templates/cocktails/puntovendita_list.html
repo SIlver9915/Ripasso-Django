@@ -3,22 +3,34 @@
 {% block title %}Lista di punti vendita{% endblock %}
 
 {% block content %}
-<h1>Lista dei Punti vendita</h1>
+<div class="page-header">
+    <div>
+        <h1 class="h2">Lista dei punti vendita</h1>
+        <p class="text-muted mb-0">Tutti i punti vendita attivi sono elencati qui.</p>
+    </div>
+    <a class="btn btn-primary btn-lg" href="{% url 'puntovendita_new' %}">Aggiungi punto vendita</a>
+</div>
 
 {% if object_list %}
-<ul>
+<div class="list-group">
     {% for object in object_list %}
-        <li>{{ object }}
-            - <a href="{% url 'puntovendita_detail' object.pk %}"
-            >Dettaglio</a>
-            - <a href="{% url 'puntovendita_edit' object.pk %}"
-            >Modifica</a>
-        </li>
+        <div class="list-group-item bg-white shadow-sm">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+                <div>
+                    <strong>{{ object.nome }}</strong>
+                    <p class="mb-1 text-secondary">{{ object.indirizzo }}</p>
+                </div>
+                <div class="btn-group" role="group" aria-label="Azioni">
+                    <a class="btn btn-outline-primary btn-sm" href="{% url 'puntovendita_detail' object.pk %}">Dettaglio</a>
+                    <a class="btn btn-outline-secondary btn-sm" href="{% url 'puntovendita_edit' object.pk %}">Modifica</a>
+                </div>
+            </div>
+        </div>
     {% endfor %}
-</ul>
+</div>
 {% else %}
-<p>Non ci sono punti vendita!</p>
+<div class="alert alert-info" role="alert">
+    Non ci sono punti vendita. Crea il primo punto vendita con il pulsante in alto.
+</div>
 {% endif %}
-    <p><a href="{% url 'puntovendita_new' %}">Nuovo</a></p>
-
 {% endblock %}

@@ -3,9 +3,19 @@
 {% block title %}Conferma cancellazione{% endblock %}
 
 {% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="h2">Conferma cancellazione</h1>
+        <p class="text-muted mb-0">Rimuovi definitivamente il punto vendita selezionato.</p>
+    </div>
+</div>
 
-    <h1>Conferma cancellazione di {{ object }}</h1>
+<div class="card card-hero p-4 mb-4">
+    <h3 class="h5">{{ object.nome }}</h3>
+    <p class="text-secondary mb-0">{{ object.indirizzo }}</p>
+</div>
 
+<div class="card card-hero p-4">
     {% include "components/form_crispy.html" %}
-
+</div>
 {% endblock %}

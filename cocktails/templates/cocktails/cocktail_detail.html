@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Dettaglio cocktail{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'puntovendita_list' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'cocktail_list' %}">Cocktails</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ object.nome }}</li>
+    </ol>
+</nav>
+<h1>{{ object.nome }}</h1>
+<div class="row">
+    <div class="col-md-4">
+        {% if api_data and api_data.strDrinkThumb %}
+            <img src="{{ api_data.strDrinkThumb }}" class="img-fluid" alt="{{ object.nome }}">
+        {% elif object.immagine.url %}
+            <img src="{{ object.immagine.url }}" class="img-fluid" alt="{{ object.nome }}">
+        {% endif %}
+    </div>
+    <div class="col-md-8">
+        <p>{{ object.descrizione }}</p>
+        {% if ingredients %}
+            <h5>Ingredienti</h5>
+            <ul>
+            {% for it in ingredients %}
+                <li>{{ it.ingredient }}{% if it.measure %} — {{ it.measure }}{% endif %}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+        <p><strong>Prezzo:</strong> {% if object.prezzo %}€ {{ object.prezzo }}{% else %}Non impostato{% endif %}</p>
+        <p><strong>Note:</strong> {{ object.note|default:"-" }}</p>
+        {% if request.user.is_staff %}
+            <p><a class="btn btn-secondary" href="{% url 'cocktail_edit' object.pk %}">Modifica informazioni aggiuntive</a></p>
+        {% endif %}
+        <p class="mt-3">
+            <a href="{% url 'cocktail_list' %}" class="btn btn-link">« Torna al catalogo</a>
+            <a href="{% url 'cocktail_search' %}" class="btn btn-link">Cerca nel legacy</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

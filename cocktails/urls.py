@@ -6,6 +6,11 @@ from cocktails.views import (
     PuntoVenditaDetailView,
     PuntoVenditaListView,
     PuntoVenditaUpdateView,
+    CocktailListView,
+    CocktailDetailView,
+    CocktailUpdateView,
+    cocktail_search,
+    cocktail_create_from_api,
 )
 
 urlpatterns = [
@@ -30,4 +35,10 @@ urlpatterns = [
         PuntoVenditaCreateView.as_view(),
         name="puntovendita_new",
     ),
+    # Cocktails
+    path("cocktails/", CocktailListView.as_view(), name="cocktail_list"),
+    path("cocktails/<int:pk>/", CocktailDetailView.as_view(), name="cocktail_detail"),
+    path("cocktails/<int:pk>/edit/", CocktailUpdateView.as_view(), name="cocktail_edit"),
+    path("cocktails/search/", cocktail_search, name="cocktail_search"),
+    path("cocktails/create-from-api/", cocktail_create_from_api, name="cocktail_create_from_api"),
 ]

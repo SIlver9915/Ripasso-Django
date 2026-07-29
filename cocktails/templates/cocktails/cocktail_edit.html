@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Modifica informazioni aggiuntive{% endblock %}
+{% block content %}
+<h1>Modifica informazioni aggiuntive per {{ object.nome }}</h1>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-primary" type="submit">Salva</button>
+  <a class="btn btn-secondary" href="{% url 'cocktail_detail' object.pk %}">Annulla</a>
+</form>
+{% endblock %}

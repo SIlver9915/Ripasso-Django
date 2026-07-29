@@ -1,2 +1,67 @@
+/* Global page styling */
 html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: linear-gradient(180deg, #eef5ff 0%, #ffffff 100%);
+    color: #1f2937;
+    min-height: 100vh;
+    font-family: "Inter", system-ui, sans-serif;
+}
+
+.content-card {
+    border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+h1, h2, h3, h4 {
+    color: #111827;
+}
+
+a {
+    color: #2563eb;
+}
+
+a:hover {
+    color: #1d4ed8;
+}
+
+.card-hero {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.list-group-item {
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.btn-primary {
+    background-color: #2563eb;
+    border-color: #2563eb;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+    margin-bottom: 0;
+}
+
+.footer-note {
+    color: #6b7280;
+    margin-top: 2rem;
+    font-size: 0.95rem;
 }
